@@ -1,0 +1,15 @@
+Report generated on: 23-11-2026 09:19:16
+----------------------------------------
+Operating System: Microsoft Windows NT 10.0.26200.0
+Machine Name: MININT-O08TEG2
+User Name: LaurelToro
+Processor Count: 4
+System Directory: C:\WINDOWS\system32
+System Uptime: 21 days, 1 hours, 4 minutes, 44 seconds
+Drive C:\:
+  Total Size: 471 GB
+  Free Space: 312 GB
+  Used Space: 158 GB
+Average CPU Usage: 37,7%
+High CPU Usage Readings:
+  1. 23-11-2026 09:15:55: High CPU usage detected | CPU Usage: 99,3%

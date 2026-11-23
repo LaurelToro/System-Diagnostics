@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "dDoty/4/u58=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\LaurelToro\\Documents\\C#\\GetSys\\GetSys.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\LaurelToro\\.nuget\\packages\\system.configuration.configurationmanager\\11.0.0\\system.configuration.configurationmanager.11.0.0.nupkg.sha512",
+    "C:\\Users\\LaurelToro\\.nuget\\packages\\system.diagnostics.eventlog\\11.0.0\\system.diagnostics.eventlog.11.0.0.nupkg.sha512",
+    "C:\\Users\\LaurelToro\\.nuget\\packages\\system.diagnostics.performancecounter\\11.0.0\\system.diagnostics.performancecounter.11.0.0.nupkg.sha512",
+    "C:\\Users\\LaurelToro\\.nuget\\packages\\system.security.cryptography.protecteddata\\11.0.0\\system.security.cryptography.protecteddata.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
