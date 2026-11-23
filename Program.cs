@@ -35,7 +35,7 @@ namespace GetSysInfo
                 return;
             }
 
-            string SystemInfoPath = Path.Combine(RAMandCPU.OutputDirectory, "SystemInfo.txt");
+            string SystemInfoPath = Path.Combine(RAMandCPU.OutputDirectory, "System Info.txt");
             using (var writer = new StreamWriter(SystemInfoPath))
             {
                 writer.WriteLine($"Report generated on: {DateTime.Now}");

@@ -3,9 +3,9 @@ using System.Diagnostics;
 public class RAMandCPU
 {
     public static string OutputDirectory => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "systeminfo");
+        Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "System Info");
 
-    public static string CpuUsagePath => Path.Combine(OutputDirectory, "CPUUsage.txt");
+    public static string CpuUsagePath => Path.Combine(OutputDirectory, "CPU Usage.txt");
 
     public bool isHighCpuUsage = false;
 
