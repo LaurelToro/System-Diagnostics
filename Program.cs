@@ -64,6 +64,25 @@ namespace GetSysInfo
 
             File.Delete(CpuUsagePath);
             Console.WriteLine($"System report saved to: {SystemInfoPath}");
+
+            string senderDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                "TCP", "Client", "bin", "Debug", "net10.0");
+            string senderPath = Path.Combine(senderDirectory, "Client.exe");
+            if (File.Exists(senderPath))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = senderPath,
+                    WorkingDirectory = senderDirectory,
+                    UseShellExecute = false
+                });
+                Console.WriteLine("Client sender started.");
+            }
+            else
+            {
+                Console.WriteLine($"Client sender not found; expected: {senderPath}");
+            }
         }
         public static void GetSystemInfo(StreamWriter writer)
         {
