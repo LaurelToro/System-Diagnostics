@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GetSys")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+829a32564de0f3b8f2583a98566debb6c6ed7365")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c80aaea96d2d51c6b65619de7b0b0f02b35b35ca")]
 [assembly: System.Reflection.AssemblyProductAttribute("GetSys")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GetSys")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -22,11 +22,10 @@ public class RAMandCPU
         return cpuUsage;
     }
 
-    public float WriteCpuUsage(bool isRecheck = false)
+    public float WriteCpuUsage()
     {
         float cpuUsage = GetCpuUsage();
         string filePath = CpuUsagePath;
-        string readingType = isRecheck ? "High CPU recheck" : "Scheduled sample";
         Directory.CreateDirectory(OutputDirectory);
         int entryNumber = File.Exists(filePath)
             ? File.ReadLines(filePath).Count(line => !string.IsNullOrWhiteSpace(line)) + 1
@@ -35,11 +34,11 @@ public class RAMandCPU
         using var writer = new StreamWriter(filePath, append: true);
         if (isHighCpuUsage)
         {
-            writer.WriteLine($"{entryNumber}. {DateTime.Now}: {readingType}: High CPU usage detected | CPU Usage: {cpuUsage:F1}%");
+            writer.WriteLine($"{entryNumber}. {DateTime.Now}: High CPU usage detected | CPU Usage: {cpuUsage:F1}%");
         }
         else
         {
-            writer.WriteLine($"{entryNumber}. {DateTime.Now}: {readingType} | CPU Usage: {cpuUsage:F1}%");
+            writer.WriteLine($"{entryNumber}. {DateTime.Now}: CPU Usage: {cpuUsage:F1}%");
         }
 
         return cpuUsage;

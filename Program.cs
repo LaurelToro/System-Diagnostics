@@ -14,34 +14,28 @@ namespace GetSysInfo
             string CpuUsagePath = RAMandCPU.CpuUsagePath;
             var cpuStats = new RAMandCPU();
             float cpuUsage;
-            bool isRecheck = false;
             do
             {
-                cpuUsage = cpuStats.WriteCpuUsage(isRecheck);
+                cpuUsage = cpuStats.WriteCpuUsage();
 
                 if (cpuUsage >= 90)
                 {
                     Console.WriteLine("CPU usage is high; checking again in 30 seconds.");
                     Thread.Sleep(TimeSpan.FromSeconds(30));
-                    isRecheck = true;
                 }
             }
             while (cpuUsage >= 90);
 
             int readingCount = File.ReadLines(CpuUsagePath)
                 .Count(line => !string.IsNullOrWhiteSpace(line)
-                    && !line.Contains("High CPU recheck", StringComparison.Ordinal));
+                    && !line.Contains("High CPU usage detected", StringComparison.Ordinal));
 
-            const int readingsPerReport = 30;
-            if (readingCount < readingsPerReport)
+            if (readingCount <= 9)
             {
                 return;
             }
 
-            string reportTimestamp = DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss", CultureInfo.InvariantCulture);
-            string SystemInfoPath = Path.Combine(
-                RAMandCPU.OutputDirectory,
-                $"System Info {reportTimestamp}.txt");
+            string SystemInfoPath = Path.Combine(RAMandCPU.OutputDirectory, "System Info.txt");
             using (var writer = new StreamWriter(SystemInfoPath))
             {
                 writer.WriteLine($"Report generated on: {DateTime.Now}");
@@ -51,15 +45,6 @@ namespace GetSysInfo
                 GetDiskSpace(writer);
                 float averageCpuUsage = CalculateCPUAverage(CpuUsagePath);
                 writer.WriteLine($"Average CPU Usage: {averageCpuUsage:F1}%");
-                writer.WriteLine("CPU Readings:");
-                foreach (string line in File.ReadLines(CpuUsagePath))
-                {
-                    if (!string.IsNullOrWhiteSpace(line))
-                    {
-                        writer.WriteLine($"  {line}");
-                    }
-                }
-
                 var highCpuLines = File.ReadLines(CpuUsagePath)
                 .Where(line => line.Contains("High CPU usage detected", StringComparison.Ordinal))
                 .ToList();
@@ -77,10 +62,7 @@ namespace GetSysInfo
                 }
             }
 
-            string archivedCpuUsagePath = Path.Combine(
-                RAMandCPU.OutputDirectory,
-                $"CPU Usage {reportTimestamp}.txt");
-            File.Move(CpuUsagePath, archivedCpuUsagePath);
+            File.Delete(CpuUsagePath);
             Console.WriteLine($"System report saved to: {SystemInfoPath}");
         }
         public static void GetSystemInfo(StreamWriter writer)
